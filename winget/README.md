@@ -103,5 +103,21 @@ Dafür im WPM-Repository unter *Settings → Secrets and variables → Actions*:
 Der Fork `Stanischewski/winget-pkgs` muss bestehen bleiben. Updates bestehender
 Pakete werden meist innerhalb eines Tages freigegeben.
 
-Dieses Manifest wird danach nicht mehr gebraucht; die Action erzeugt die
-Manifeste für neue Versionen selbst.
+**Scheitert die Einreichung mit „does not have the correct permissions to
+execute `CreateRef`“:** Der Fork ist vermutlich veraltet, und winget-pkgs hat
+inzwischen eigene Workflow-Dateien geändert. Einen Branch mit solchen
+Änderungen darf ein Token ohne `workflow` nicht anlegen. Abhilfe: auf
+<https://github.com/Stanischewski/winget-pkgs> „Sync fork“ → „Update branch“
+klicken und den Job neu starten.
+
+Die Action übernimmt Beschreibung, Tags und Hinweise aus dem jeweils letzten
+Manifest bei winget. Ändert sich daran etwas (neue Funktionen, Sprachen),
+Manifeste hier unter `manifests/…/<Version>/` anpassen und von Hand einreichen:
+
+```powershell
+wingetcreate submit --prtitle "New version: Stanischewski.WPM version 0.3.2" winget\manifests\s\Stanischewski\WPM\0.3.2
+```
+
+`wingetcreate update` kann `wpm.exe` seit Version 0.3 (Symbol und
+Versionsangaben in der EXE) nicht mehr analysieren; `submit` mit fertigen
+Manifesten ist davon nicht betroffen.
