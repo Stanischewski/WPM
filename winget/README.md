@@ -95,7 +95,9 @@ Dafür im WPM-Repository unter *Settings → Secrets and variables → Actions*:
 
 1. **Secret** `WINGET_TOKEN`: ein klassisches GitHub-Token
    (*Settings → Developer settings → Personal access tokens → Tokens (classic)*)
-   mit den Bereichen `public_repo` und `workflow`, am besten mit Ablaufdatum.
+   nur mit dem Bereich `public_repo` (eingerückt unter `repo`; nicht `repo` selbst
+   und nicht `workflow` ankreuzen – beides gäbe Zugriff auf alle, auch private
+   Repositorys), am besten mit Ablaufdatum.
 2. **Variable** `WINGET_PUBLISH` mit dem Wert `true`.
 
 Der Fork `Stanischewski/winget-pkgs` muss bestehen bleiben. Updates bestehender
