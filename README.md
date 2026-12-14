@@ -7,10 +7,20 @@ doppelklicken – eine Installation ist nicht nötig. Läuft unter Windows 10
 und 11. Ältere Versionen und Änderungen stehen unter
 [Releases](https://github.com/Stanischewski/WPM/releases).
 
+**Oder mit winget** (in einem Terminal):
+
+```powershell
+winget install Stanischewski.WPM
+```
+
+So installiert, legt WPM beim ersten Start einen Eintrag im Startmenü an und
+aktualisiert sich später selbst (es erscheint dann unter „Updates“).
+
 > **English:** WPM is a simple graphical interface for winget. Download it via
-> the link above and run it, no installation needed. The interface is available
-> in English and German and follows the Windows display language; change it
-> under *Settings → General → Language*.
+> the link above and run it, no installation needed – or install it with
+> `winget install Stanischewski.WPM`. The interface is available in English and
+> German and follows the Windows display language; change it under
+> *Settings → General → Language*.
 
 > **„Der Computer wurde durch Windows geschützt“?** Die EXE ist nicht digital
 > signiert, deshalb warnt Windows SmartScreen beim ersten Start. Auf
